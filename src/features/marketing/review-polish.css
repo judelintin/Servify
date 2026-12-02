@@ -8,7 +8,7 @@
 .marketing-shell .home-header-actions{justify-self:end;margin-left:0}
 .marketing-shell .home-header-actions>.button{border-radius:999px;padding-inline:22px;min-height:44px}
 .site-hero.centered-hero{display:block;min-height:0;padding-block:88px 96px;text-align:center;position:relative;isolation:isolate}
-.centered-hero::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 20% 52%,color-mix(in srgb,var(--color-primary) 7%,transparent),transparent 63%),radial-gradient(ellipse at 88% 45%,color-mix(in srgb,var(--color-accent) 6%,transparent),transparent 60%);border-radius:var(--radius-lg)}
+.centered-hero::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 20% 52%,color-mix(in srgb,var(--color-primary) 7%,transparent),transparent 63%),radial-gradient(ellipse at 88% 45%,color-mix(in srgb,var(--color-accent) 6%,transparent),transparent 60%);border-radius:0}
 .centered-hero .site-hero-copy{max-width:1100px;margin-inline:auto}
 .centered-hero .launch-pill{margin-inline:auto}
 .app-site .centered-hero h1{font-size:clamp(32px,9.8vw,96px);max-width:none;line-height:1.04;letter-spacing:-.055em;margin:28px auto 24px}

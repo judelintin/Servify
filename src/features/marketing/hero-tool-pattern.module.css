@@ -1,0 +1,43 @@
+/* A separate decorative layer preserves hero geometry and never clips the text reveal. */
+.pattern {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: 0;
+  color: var(--color-primary);
+  -webkit-mask-image: radial-gradient(ellipse 42% 45% at 50% 43%, transparent 55%, #000 100%);
+  mask-image: radial-gradient(ellipse 42% 45% at 50% 43%, transparent 55%, #000 100%);
+}
+.tool {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  opacity: .22;
+  transform: translate(-50%, -50%) rotate(var(--tool-angle, 0deg));
+}
+.tool > * { vector-effect: non-scaling-stroke; }
+.wrench { left: 4%; top: 17%; --tool-angle: -8deg; }
+.screwdriverTop { left: 22%; top: 11%; width: 72px; height: 72px; --tool-angle: 12deg; }
+.hammer { left: 82%; top: 11%; --tool-angle: -35deg; }
+.tape { left: 96%; top: 25%; width: 72px; height: 72px; --tool-angle: 8deg; }
+.roller { left: 4%; top: 48%; --tool-angle: 24deg; }
+.broom { left: 97%; top: 54%; --tool-angle: 22deg; }
+.drill { left: 3%; top: 84%; --tool-angle: -8deg; }
+.pliers { left: 22%; top: 93%; --tool-angle: 35deg; }
+.screwdriverBottom { left: 79%; top: 93%; width: 72px; height: 72px; --tool-angle: 12deg; }
+.pipeWrench { left: 97%; top: 87%; --tool-angle: -43deg; }
+@media (max-width: 1023px) {
+  .tool { width: 64px; height: 64px; }
+}
+@media (max-width: 767px) {
+  .tool { width: 42px; height: 42px; }
+  .screwdriverTop, .tape, .pliers, .screwdriverBottom { display: none; }
+  .wrench { left: 8%; top: 7%; }
+  .hammer { left: 92%; top: 7%; }
+  .roller { left: 7%; top: 70%; }
+  .broom { left: 93%; top: 70%; }
+  .drill { left: 9%; top: 92%; }
+  .pipeWrench { left: 91%; top: 92%; }
+}

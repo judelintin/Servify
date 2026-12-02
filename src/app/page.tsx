@@ -1,3 +1,4 @@
+import {HeroToolPattern} from '@/features/marketing/hero-tool-pattern';
 import {TextReveal} from '@/features/marketing/text-reveal';
 import type {Metadata} from 'next';
 import Image from 'next/image';
@@ -8,7 +9,8 @@ import {Icon, type IconName} from '@/components/ui/icon';
 import {AppAvailability} from '@/components/app-availability';
 import {PhonePreview} from '@/features/marketing/phone-preview';
 import {AppShowcase} from '@/features/marketing/app-showcase';
-import {MotionStrip} from '@/features/marketing/motion-strip';
+import {BrandStatement} from '@/features/marketing/brand-statement';
+import {ToolShowcase} from '@/features/marketing/tool-showcase';
 import {ProfessionalShowcase} from '@/features/marketing/professional-showcase';
 import {customerCategories} from '@/features/customer/config';
 
@@ -33,8 +35,9 @@ const faqs = [
 ];
 export default function HomePage() {
   return <PublicShell><div className="app-site">
-    <section className="site-wrap site-hero centered-hero" aria-labelledby="home-title"><div className="site-hero-copy"><p className="launch-pill"><span/>IBADAN FIRST. BUILT AROUND PEOPLE.</p><TextReveal as="h1" variant="hero" id="home-title"><span>Find the right person.</span><em>Get it done.</em></TextReveal><p className="site-lead">Everyday jobs. Local know-how. A clearer way to find help and put your skills to work.</p><div className="site-actions"><ButtonLink href="/#app">Meet the Servify app</ButtonLink></div><p className="site-note hero-note">For Customers &amp; Professionals · Controlled mobile testing</p></div></section>
-    <MotionStrip/>
+    <section className="site-hero centered-hero" aria-labelledby="home-title"><HeroToolPattern/><div className="site-wrap site-hero-copy"><p className="launch-pill"><span/>IBADAN FIRST. BUILT AROUND PEOPLE.</p><TextReveal as="h1" variant="hero" id="home-title"><span>Find the right person.</span><em>Get it done.</em></TextReveal><p className="site-lead">Everyday jobs. Local know-how. A clearer way to find help and put your skills to work.</p><div className="site-actions"><ButtonLink href="/#app">Meet the Servify app</ButtonLink></div><p className="site-note hero-note">For Customers &amp; Professionals · Controlled mobile testing</p></div></section>
+    <BrandStatement/>
+    <ToolShowcase/>
     <section className="site-wrap site-section" aria-labelledby="clarity-title"><div className="section-intro centered"><p className="site-kicker">FROM “WHO CAN HELP?” TO A CLEAR NEXT STEP</p><TextReveal id="clarity-title">A little less back-and-forth.<br/><em>A lot more clarity.</em></TextReveal><p>Good work starts when the right people have the right details.</p></div><div className="benefit-grid">{benefits.map((benefit, i) => <article className="benefit-card" key={benefit.title}><span className="feature-icon"><Icon name={benefit.icon} size={24}/></span><span className="feature-number">0{i+1}</span><h3>{benefit.title}</h3><p>{benefit.copy}</p></article>)}</div></section>
     <AppShowcase/>
     <section className="site-wrap site-section request-feature" aria-labelledby="request-title"><div className="request-visual"><PhonePreview screen="request"/><span className="request-tag"><Icon name="check" size={18}/>One useful step at a time.</span></div><div><p className="site-kicker">A BETTER START FOR EVERY REQUEST</p><TextReveal id="request-title">The details make<br/><em>the difference.</em></TextReveal><p className="site-lead">No perfect brief required. A guided journey helps you explain what needs doing, from the first photo to your preferred timing.</p><ul className="site-checks"><li><span aria-hidden="true">✓</span>Choose a service and a general area</li><li><span aria-hidden="true">✓</span>Add photos, timing and a budget preference</li><li><span aria-hidden="true">✓</span>Review the request before sharing</li></ul><ButtonLink href="#how-it-works" variant="secondary">Explore How Servify Works</ButtonLink><p className="site-note">Actual category-selection screen. Unsigned starter requests stay on your device; publishing a shared job requires an invited account.</p></div></section>
