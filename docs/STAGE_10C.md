@@ -83,3 +83,24 @@ Mobile beta limitations (SMTP/recovery, image inspection, signed-link behaviour,
 ## Recommended next checkpoint
 
 Owner review → separately approved Git checkpoint → authorized manual hosted draft with current source → hosted security/assets/accessibility validation and old-preview disposition → separate production release decision. No Stage 10D work started. Existing local records and active mobile environment were not reset or migrated.
+
+## Local heading reveal refinement — 1 December 2026 (approved 2 December 2026)
+
+Added a dependency-free `TextReveal` enhancement inspired by the Wrenly reference's staggered lettering. Public Home, About and Contact hero headings rise/fade character by character (800ms per glyph, 520ms total stagger); section headings use a smaller horizontal reveal (650ms per glyph, 400ms total stagger). Supporting copy retains a quiet whole-block fade, with no character animation. Card titles and footer navigation are unchanged.
+
+Actual heading text remains selectable and available to assistive technology. Decorative glyphs are empty, aria-hidden spans painted with CSS; native text-range measurements retain existing kerning. They occupy no layout space and disappear after the animation finishes. Whitespace, explicit line breaks, emphasis/brand colours and hyphen-break opportunities are preserved. No font, spacing token, imagery, wording, dependency or application workflow was changed.
+
+Reveal runs once per heading mount/viewport entry, after fonts are ready. Resize completes an active reveal safely. Reduced motion shows original text immediately and cancels active glyph animations; returning to normal motion does not replay completed headings. With JavaScript, IntersectionObserver or Web Animations unavailable, the original text stays readable. No scroll polling or per-frame React updates are used; observers/listeners/animations are cleaned up.
+
+Local verification:
+
+- Captured pre-change heading text, widths, heights and horizontal positions on all three pages at 320/390/430/768/1024/1440px. All 18 updated layouts match within 0.1px. A discovered 430px hyphen-wrap regression was corrected before sign-off.
+- `node scripts/verify-text-reveal.mjs`: stagger/direction, accessible heading name, resize recovery, dynamic reduced-motion cancellation, no replay, no-JavaScript/observer/animation fallbacks, no overflow or page errors. `SERVIFY_HEADING_BASELINE` optionally supplies the captured approved geometry for exact comparison. Review screenshots are ignored under `artifacts/text-reveal/`.
+- Focused source lint, TypeScript and local production build passed. Full lint also passes with `npm run lint -- --ignore-pattern '.netlify/**'`; the plain command includes pre-existing generated Netlify vendor output from deployment preparation. No lint rules or configuration were weakened.
+- Server route-classification and fail-closed operator checks passed. Mobile/backend, dependency lockfiles, tokens, Admin and route-security sources remain unchanged.
+
+Physical Safari/VoiceOver animation review remains manual. The text reveals were visually approved for a source checkpoint on 2 December 2026. Deployment requires separate approval; no Netlify setting change or local-record reset is included.
+
+The existing public-page regression passed (fonts/images, six widths, keyboard menu/skip links, tabs, FAQs, no-JavaScript navigation, reduced motion and no console/page errors). The existing normal-motion regression also passed after correcting a confirmed transient resize issue: hidden decorative glyphs had retained desktop coordinates and contributed to scroll overflow. Completed glyphs now use `display:none` and clear cached offsets; genuine viewport-resize coverage was added to the focused test. This did not change heading dimensions or clip any content.
+
+Checkpoint review: the 11 intended reveal/source/test/documentation files were reviewed. All 44 legacy page implementations, mobile/backend, dependency lockfiles and route/Admin security remain unchanged. Public-history scanning found no secrets or controlled-beta login identifiers. Netlify has no linked repository or build hooks, and GitHub has no webhooks or Actions workflows. This checkpoint is a Git source update only; published production remains deployment 6afe2c8cf9efc488fe25e592.

@@ -3,6 +3,7 @@ import "@/features/marketing/marketing.css";
 import "@/features/marketing/app-site.css";
 import "@/features/marketing/refinements.css";
 import "@/features/marketing/review-polish.css";
+import "@/features/marketing/text-reveal.css";
 import {MarketingMotion} from "@/features/marketing/marketing-motion";
 import Link from "next/link";
 import {usePathname} from "next/navigation";

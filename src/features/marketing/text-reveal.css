@@ -1,0 +1,15 @@
+/* Real text retains its native metrics; absolute decorative glyphs never affect layout. */
+.reveal-word{position:relative;display:inline-block;white-space:pre}
+.reveal-glyph{position:absolute;top:0;display:none;white-space:pre;pointer-events:none;user-select:none}
+.reveal-glyph::before{content:attr(data-glyph)}
+[data-text-playing] .reveal-source{opacity:0}
+[data-text-playing] .reveal-glyph{display:block}
+@media(prefers-reduced-motion:no-preference){
+  .site-hero-copy{animation:hero-copy-arrive .7s ease-out both}
+  .site-hero-copy h1,.inner-hero h1{animation:none}
+  @keyframes hero-copy-arrive{from{opacity:0}to{opacity:1}}
+}
+@media(prefers-reduced-motion:reduce){
+  [data-text-reveal] .reveal-source{opacity:1!important}
+  [data-text-reveal] .reveal-glyph{display:none!important}
+}
