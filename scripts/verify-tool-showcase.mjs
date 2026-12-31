@@ -16,7 +16,7 @@ try {
   const section = page.locator('[data-tool-showcase]');
   assert(await section.evaluate(el => el.previousElementSibling.hasAttribute('data-brand-statement')), 'Section immediately follows the statement');
   assert.equal(await section.locator('h3').allTextContents().then(items => items.join('|')), 'Plumbing|Painting|Cleaning|Electrical|Carpentry|AC Services');
-  assert.equal(await section.locator('button,[tabindex]').count(), 2, 'Scroll region and functional arrow are keyboard accessible');
+  assert.equal(await section.locator('button,[tabindex]').count(), 3, 'Scroll region, pause and arrow are keyboard accessible');
   assert.equal(await section.getByText('THE RIGHT TOOLS', {exact:true}).count(), 0, 'Repeated card labels removed');
   await mkdir('artifacts/tool-showcase', {recursive: true});
   for (const width of [320, 390, 430, 768, 1024, 1440]) {
