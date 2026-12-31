@@ -12,7 +12,7 @@ try {
   const page = await context.newPage();
   const errors = []; page.on('pageerror', e => errors.push(e.message));
   await page.goto(base, {waitUntil:'networkidle'});
-  for (const selector of ['.site-hero','#clarity-title','#app-preview','.request-feature','#how-it-works','#services','#professionals','.trust-section','#questions','#app','#meet-professionals']) assert.equal(await page.locator(selector).count(),1,'Preserved/additional section '+selector);
+  for (const selector of ['.site-hero','#app-preview','#how-it-works','#services','#professionals','.trust-section','#questions','#app','#meet-professionals']) assert.equal(await page.locator(selector).count(),1,'Preserved/additional section '+selector);
   assert.equal(await page.locator('.product-strip').count(),0);
   assert.equal(await page.locator('.site-hero .app-phone').count(),0);
   assert.equal(await page.locator('.motion-strip,.strip-track,.strip-control').count(),0,'Scrolling chips and pause controls were replaced');
@@ -20,8 +20,10 @@ try {
   assert.equal(await page.locator('.professional-card').count(),3);
   assert.equal(await page.locator('.professional-card figcaption').filter({hasText:'EDITORIAL IMAGE'}).count(),0);
   const text = await page.locator('main').innerText(); assert(!/[↗↘↙↖]/.test(text),'Decorative arrows removed from rendered public content');
-  assert.match(await page.locator('.showcase-disclosure').innerText(),/not Servify accounts or verified professionals/);
-  const how = page.getByRole('link',{name:'Explore How Servify Works',exact:true}); assert.match(await how.getAttribute('class'),/button/); assert.equal(await how.getAttribute('href'),'#how-it-works');
+  assert.match(await page.locator('.showcase-disclosure').innerText(),/illustrative/i);
+  assert.equal(await page.locator('#how-it-works').count(),1);
+  assert.equal(await page.locator('#clarity-title,.request-feature,.professional-feature').count(),0,'Repeated explanatory/professional sections consolidated');
+  assert.equal(await page.getByRole('link',{name:'Explore the professional experience',exact:true}).count(),1,'One professional CTA');
   const statement=page.locator('[data-brand-statement]');
   assert.equal(await statement.count(),1);const originalCopy=statement.locator('[data-brand-group]:not([aria-hidden])');assert.equal((await originalCopy.textContent()).replace(/\s+/g,' ').trim(),'Local skills. Clear choices. Good work.');
   assert.equal(await statement.locator('a').count(),0);
@@ -39,12 +41,12 @@ try {
     await page.setViewportSize({width,height:900});
     const title = await page.locator('#home-title').evaluate(el => ({height:el.offsetHeight,line:parseFloat(getComputedStyle(el).lineHeight)}));
     assert(title.height <= title.line*2.1, 'Hero uses two deliberate lines at '+width);
-    const plumbing = page.locator('.plumbing-visual');
+    const plumbing = page.locator('[data-service-card=plumbing]');
     const adjacent = page.locator('.marketing-service-tile').nth(1);
     const dimensions = await Promise.all([plumbing,adjacent].map(card=>card.evaluate(el=>({height:el.offsetHeight,width:el.offsetWidth}))));
     assert.deepEqual(dimensions[0],dimensions[1], 'Plumbing preserves existing card proportions');
     assert.equal(await plumbing.getByRole('heading',{name:'Plumbing',exact:true}).count(),1);
-    assert.equal(await page.locator('.marketing-service-tile:not(.plumbing-visual) img').count(),5);
+    assert.equal(await page.locator('[data-service-photo]').count(),6,'Every service has relevant photography');
     assert.equal(await page.locator('.professional-card img').count(),3);
     for (const image of await page.locator('.professional-card img').all()) assert.match(await image.getAttribute('src'),/portraits/);
     const frame = await page.locator('.app-phone').first().evaluate(el=>({width:parseFloat(getComputedStyle(el).width),height:parseFloat(getComputedStyle(el).height)}));

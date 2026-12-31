@@ -1,0 +1,38 @@
+.footer { width: min(1320px, calc(100% - 64px)); margin: 24px auto 24px; color: var(--color-ink); }
+.panel { position: relative; isolation: isolate; overflow: hidden; border: 1px solid var(--color-navy); border-radius: var(--radius-lg); background: linear-gradient(180deg, var(--color-ink), var(--color-navy)); color: var(--color-warm-white); }
+.glow { position: absolute; z-index: -1; pointer-events: none; inset: 18% -6% -8%; background: radial-gradient(ellipse at 100% 100%, var(--color-accent), transparent 34%), radial-gradient(ellipse at 24% 105%, var(--color-primary), transparent 72%); transform: translate3d(var(--footer-x, 0px), var(--footer-y, 0px), 0); }
+.top { position: relative; display: flex; align-items: flex-start; justify-content: space-between; gap: 48px; padding: 44px 48px 0; }
+.primary { display: grid; justify-items: start; }
+.primary a { display: inline-flex; align-items: center; min-height: 44px; padding: 4px 0; font-size: 19px; line-height: 1.4; letter-spacing: -.02em; color: var(--color-warm-white); }
+.primary a:hover { color: var(--color-accent); }
+.message { text-align: right; max-width: 480px; padding-top: 4px; }
+.message p { margin: 0; font-size: clamp(26px, 3vw, 38px); line-height: 1.15; letter-spacing: -.04em; font-weight: 550; }
+.message > span { display: inline-flex; align-items: center; gap: 9px; margin-top: 22px; color: var(--color-warm-white); font-size: 11px; letter-spacing: .035em; }
+.message i { width: 5px; height: 5px; border-radius: 50%; background: var(--color-accent); }
+.wordmarkWindow { position: relative; container-type: inline-size; overflow: hidden; margin: 26px 40px 0; }
+.wordmark { display: flex; align-items: baseline; justify-content: center; gap: .03em; width: 100%; padding: 0 0 .06em; font-size: 28vw; font-size: 31.5cqw; line-height: 1; font-weight: 750; letter-spacing: -.055em; white-space: nowrap; user-select: none; }
+.wordmarkText { display: block; flex: 0 0 auto; padding: .02em .08em .08em .02em; background: linear-gradient(180deg, color-mix(in srgb, var(--color-warm-white) 18%, transparent), color-mix(in srgb, var(--color-warm-white) 70%, transparent)); background-clip: text; -webkit-background-clip: text; color: transparent; }
+.dot { display: block; flex-shrink: 0; width: .032em; height: .032em; border-radius: .006em; background: var(--color-accent); }
+.copyright { position: relative; width: fit-content; margin: 0 0 0 48px; padding: 0 0 24px; color: var(--color-warm-white); font-size: 11px; line-height: 1.6; }
+.footer a:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 4px; border-radius: 2px; }
+.panel a:focus-visible { outline-color: var(--color-accent); }
+@media (prefers-reduced-motion: no-preference) {
+  .glow { transition: transform 350ms ease-out; }
+  .footer[data-footer-state=waiting] .wordmark { opacity: 0; translate: 0 12%; }
+  .footer[data-footer-state=playing] .wordmark { animation: footer-arrive 900ms cubic-bezier(.2,.65,.25,1) both; }
+  @keyframes footer-arrive { from { opacity: 0; translate: 0 12%; } to { opacity: 1; translate: 0 0; } }
+}
+@media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse) { .glow { transform: none; transition: none; } }
+@media (max-width: 767px) {
+  .footer { width: calc(100% - 32px); margin-block: 16px; }
+  .top { gap: 32px; padding: 28px 24px 0; flex-direction: column; }
+  .primary a { font-size: 18px; }
+  .copyright { margin-left: 24px; }
+  .message { text-align: left; padding: 0; }
+  .message p { font-size: 27px; }
+  .message > span { margin-top: 16px; }
+  .wordmarkWindow { margin: 30px 16px 8px; }
+  .wordmark { font-size: 31.5cqw; padding-bottom: .1em; }
+  .glow { inset: 30% -20% -8%; }
+}
+@media (max-width: 359px) { .top { padding-inline: 20px; }.wordmarkWindow { margin-inline: 12px; } }

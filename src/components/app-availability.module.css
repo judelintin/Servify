@@ -1,0 +1,9 @@
+section.panel { background: linear-gradient(135deg, color-mix(in srgb, var(--color-primary) 6%, var(--color-warm-white)), var(--color-warm-white) 72%); color: var(--color-ink); border: 1px solid var(--color-border); }
+section.panel :global(.site-kicker) { color: var(--color-primary); }
+section.panel h2 { color: var(--color-ink); }
+section.panel h2 em { color: var(--color-primary); }
+section.panel p { color: var(--color-muted); }
+section.panel :global(.availability-status) { color: var(--color-navy); }
+section.panel :global(.store-status) > span, section.panel :global(.store-status) > a { background: var(--color-surface); border-color: var(--color-border); color: var(--color-navy); }
+section.panel :global(.store-status) small { color: var(--color-muted); }
+section.panel a:focus-visible { outline-color: var(--color-primary); }

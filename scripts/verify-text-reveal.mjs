@@ -31,9 +31,9 @@ try{
  await moving.waitForTimeout(800);await hero.screenshot({path:path.join(output,'glyphs-at-rest.png')});
  await moving.evaluate(()=>dispatchEvent(new Event('resize')));assert.equal(await hero.getAttribute('data-text-playing'),null);await hero.screenshot({path:path.join(output,'original-text-at-rest.png')});
  assert.equal(await moving.getByRole('heading',{level:1,name:'Find the right person. Get it done.',exact:true}).count(),1);
- const section=moving.locator('#request-title');await section.scrollIntoViewIfNeeded();await moving.waitForFunction(()=>document.querySelector('#request-title')?.hasAttribute('data-text-playing'));
+ const section=moving.locator('#journey-title');await section.scrollIntoViewIfNeeded();await moving.waitForFunction(()=>document.querySelector('#journey-title')?.hasAttribute('data-text-playing'));
  assert(await section.evaluate(el=>el.getAnimations({subtree:true}).some(a=>a.effect.getKeyframes().some(k=>String(k.transform).includes('X')))));
- await moving.emulateMedia({reducedMotion:'reduce'});await moving.waitForFunction(()=>!document.querySelector('#request-title')?.hasAttribute('data-text-playing'),null,{timeout:5000});assert.equal(await section.getAttribute('data-text-playing'),null);
+ await moving.emulateMedia({reducedMotion:'reduce'});await moving.waitForFunction(()=>!document.querySelector('#journey-title')?.hasAttribute('data-text-playing'),null,{timeout:5000});assert.equal(await section.getAttribute('data-text-playing'),null);
  await moving.emulateMedia({reducedMotion:'no-preference'});await moving.evaluate(()=>scrollTo(0,0));await section.scrollIntoViewIfNeeded();assert.equal(await section.getAttribute('data-text-playing'),null,'Completed headings must not replay');
  await moving.setViewportSize({width:1440,height:900});await moving.goto(base,{waitUntil:'networkidle'});await moving.waitForTimeout(1700);await moving.screenshot({path:path.join(output,'home-1440.png'),fullPage:true});await moving.setViewportSize({width:320,height:900});assert(await moving.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Completed glyphs cannot cause overflow after resizing');await normal.close();
  for(const disable of ['javascript','observer','animate']){
