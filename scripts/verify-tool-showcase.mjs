@@ -15,46 +15,40 @@ try {
   await page.goto(base, {waitUntil: 'networkidle'});
   const section = page.locator('[data-tool-showcase]');
   assert(await section.evaluate(el => el.previousElementSibling.hasAttribute('data-brand-statement')), 'Section immediately follows the statement');
-  assert.equal(await section.locator('h3').allTextContents().then(items => items.join('|')), 'Plumbing|Painting|Cleaning|Electrical|Carpentry|AC Services');
-  assert.equal(await section.locator('button,[tabindex]').count(), 3, 'Scroll region, pause and arrow are keyboard accessible');
+  assert.equal(await section.locator('[data-tool-row] > [data-tool-card] h3').allTextContents().then(items => items.join('|')), 'Plumbing|Painting|Cleaning|Electrical|Carpentry|AC Services');
+  assert.equal(await section.locator('button,[tabindex]').count(), 1, 'Scroll region is keyboard accessible without overlay controls');
   assert.equal(await section.getByText('THE RIGHT TOOLS', {exact:true}).count(), 0, 'Repeated card labels removed');
   await mkdir('artifacts/tool-showcase', {recursive: true});
   for (const width of [320, 390, 430, 768, 1024, 1440]) {
     await page.setViewportSize({width, height: 1000});
     await section.scrollIntoViewIfNeeded();
+    await section.locator('[data-tool-row]').focus();
+    await section.locator('[data-tool-row]').evaluate(el => {el.scrollLeft = 0;});
     await page.waitForFunction(() => document.querySelector('[data-tool-showcase]').hasAttribute('data-visible'));
     await page.waitForTimeout(850);
-    await section.locator('img').evaluateAll(images => Promise.all(images.map(img => img.decode())));
-    const boxes = await section.locator('[data-tool-card]').evaluateAll(cards => cards.map(card => {const r = card.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,right:r.right};}));
+    await section.locator('[data-tool-row] > [data-tool-card] img').evaluateAll(images => Promise.all(images.map(img => img.decode())));
+    const boxes = await section.locator('[data-tool-row] > [data-tool-card]').evaluateAll(cards => cards.map(card => {const r = card.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,right:r.right};}));
     assert.equal(boxes.length, 6);
     assert(boxes.every(box => Math.abs(box.y - boxes[0].y) < 1), 'All six cards stay horizontal at '+width);
     const row = section.locator('[data-tool-row]');
     const rowBox = await row.boundingBox();
     if (width >= 1024) {assert(Math.abs(boxes[3].right - (rowBox.x + rowBox.width)) < 1, 'Four visible cards at '+width);assert(boxes[4].x > rowBox.x + rowBox.width, 'Remaining cards start offscreen');}
     assert(await section.locator('[data-tool-object]').evaluateAll(items => items.every(el => el.getBoundingClientRect().width <= 161)), 'Smaller tools at '+width);
-    const next = section.getByRole('button', {name:'Scroll to more services'});
-    assert(await next.isEnabled());
-    await next.focus();
-    await page.keyboard.press('Enter');
-    await page.waitForFunction(() => document.querySelector('[data-tool-row]').scrollLeft > 0);
-    await page.waitForTimeout(650);
-    await row.evaluate(el => {el.scrollLeft = 0;});
-    await page.waitForTimeout(150);
     await row.focus();
     await page.keyboard.press('ArrowRight');
     await page.waitForTimeout(400);
     assert(await row.evaluate(el => el.scrollLeft > 0), 'Keyboard scrolls the row at '+width);
-    await row.evaluate(el => {el.scrollLeft = el.scrollWidth;});
+    await row.evaluate(el => {const cards=el.querySelectorAll(':scope > [data-tool-card]'); const last=cards[cards.length-1];el.scrollLeft=last.offsetLeft+last.offsetWidth-el.clientWidth;});
     await page.waitForTimeout(200);
-    const last = await section.locator('[data-tool-card]').last().boundingBox();
+    const last = await section.locator('[data-tool-row] > [data-tool-card]').last().boundingBox();
     assert(last.x >= rowBox.x - 1 && last.x + last.width <= rowBox.x + rowBox.width + 1, 'Last card reachable at '+width);
-    assert(await next.isDisabled(), 'Arrow disables at the end');
+
     await row.evaluate(el => {el.scrollLeft = 0;});
     await page.evaluate(() => document.activeElement?.blur());
     await page.mouse.move(0,0);
     await page.waitForTimeout(300);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'No overflow at '+width);
-    assert(await section.locator('img').evaluateAll(images => images.every(img => img.complete && img.naturalWidth > 0 && img.alt === '')), 'Images load and duplicated decorative content is silent');
+    assert(await section.locator('[data-tool-row] > [data-tool-card] img').evaluateAll(images => images.every(img => img.complete && img.naturalWidth > 0 && img.alt === '')), 'Images load and duplicated decorative content is silent');
     await section.screenshot({path: `artifacts/tool-showcase/section-${width}.png`});
   }
   const visual = section.locator('[data-tool-visual]').first();
@@ -69,7 +63,7 @@ try {
   await page.waitForTimeout(200);
   const tilted = await transform();
   const copyBefore = await copy.boundingBox();
-  const lifted = await section.locator('[data-tool-card]').first().evaluate(el => getComputedStyle(el).transform);
+  const lifted = await section.locator('[data-tool-row] > [data-tool-card]').first().evaluate(el => getComputedStyle(el).transform);
   assert(lifted !== 'none' && lifted.includes('-4'), 'Subtle 4px hover lift');
   assert(tilted.startsWith('matrix3d'), 'Pointer produces perspective tilt');
   await page.mouse.move(bounds.x + bounds.width*.15, bounds.y + bounds.height*.7);
@@ -80,8 +74,8 @@ try {
   await page.waitForTimeout(500);
   assert.equal(await visual.getAttribute('data-active'), null, 'Pointer leave resets');
   await page.emulateMedia({reducedMotion: 'reduce'});
-  await section.getByRole('button', {name:'Scroll to more services'}).click();
-  assert(await section.locator('[data-tool-row]').evaluate(el => el.scrollLeft > 0), 'Reduced motion arrow scroll is immediate');
+  await section.locator('[data-tool-row]').evaluate(el => {el.scrollLeft = el.scrollWidth;});
+  assert(await section.locator('[data-tool-row]').evaluate(el => el.scrollLeft > 0), 'Reduced motion preserves manual scrolling');
   await section.locator('[data-tool-row]').evaluate(el => {el.scrollLeft = 0;});
   await page.mouse.move(bounds.x + bounds.width*.8, bounds.y + bounds.height*.3);
   assert.equal(await transform(), 'none', 'Reduced motion disables transform');
@@ -114,7 +108,7 @@ try {
   const noJs = await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:900}});
   const staticPage = await noJs.newPage();
   await staticPage.goto(base);
-  assert.equal(await staticPage.locator('[data-tool-card]').count(), 6, 'Server-rendered cards survive no JS');
+  assert.equal(await staticPage.locator('[data-tool-row] > [data-tool-card]').count(), 6, 'Server-rendered cards survive no JS');
   assert.equal(await staticPage.getByRole('region', {name:'Service professions'}).getAttribute('tabindex'), '0');
   await noJs.close();
   assert.deepEqual(errors, [], 'No browser errors');
